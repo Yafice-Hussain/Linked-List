@@ -13,7 +13,7 @@ int main(void)
     printf("Enter How many elements you want to enter in linked list: ");
     scanf("%d", &n);
 
-    node *base = NULL;
+    node *head = NULL;
 
     for (int i = 0; i < n; i++)
     {
@@ -23,20 +23,20 @@ int main(void)
 
         node *temp = malloc(sizeof(node));
         temp->number = num;
-        temp->next = base;
-        base = temp;
+        temp->next = head;
+        head = temp;
     }
 
     // Print The linked list
     node *temp; 
-    temp = base;
+    temp = head;
     for (int i = 0; temp != NULL; temp = temp->next)
     {
         printf("Element is: %d\n", temp->number);
     }
 
     // Free the Linked List Memory
-    temp = base;
+    temp = head;
     for (int i = 0; temp != NULL; i++)
     {
         node *forward = temp->next;
